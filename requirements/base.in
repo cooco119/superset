@@ -24,6 +24,9 @@ werkzeug>=3.1.6,<4.0.0
 flask>=3.1.3,<4.0.0
 # Flask 3.x compatibility: flask-babel < 4 imports the removed flask.helpers.locked_cached_property
 flask-babel>=4.0.0,<5.0.0
+# Flask 3.x compatibility: flask-sqlalchemy < 3 imports the removed flask._app_ctx_stack.
+# Capped < 3.1 because 3.1+ requires SQLAlchemy >= 2.0, but Superset pins sqlalchemy < 2.
+flask-sqlalchemy>=3.0.5,<3.1.0
 # Security: CVE-2025-68146 - TOCTOU symlink vulnerability
 filelock>=3.20.3,<4.0.0
 # Security: decompression bomb fix (required by aiohttp 3.13.3)
