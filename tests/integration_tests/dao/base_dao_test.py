@@ -60,7 +60,12 @@ class ExampleModel(Base):  # type: ignore
     slug = Column(String(100), unique=True)
     name = Column(String(100))
     code = Column(String(50), unique=True)
-    created_on = Column(DateTime, default=datetime.datetime.utcnow)
+    created_on = Column(
+        DateTime,
+        default=lambda: datetime.datetime.now(datetime.timezone.utc).replace(
+            tzinfo=None
+        ),
+    )
 
 
 class ExampleModelDAO(BaseDAO[ExampleModel]):
