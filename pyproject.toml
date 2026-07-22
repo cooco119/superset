@@ -357,6 +357,7 @@ select = [
     "TRY201",
     "B",
     "C",
+    "DTZ003",  # call-datetime-utcnow: forbid deprecated naive datetime.utcnow()
     "E",
     "F",
     "F",

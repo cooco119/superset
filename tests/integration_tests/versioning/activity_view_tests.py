@@ -528,7 +528,7 @@ class TestDashboardActivityView(SupersetTestCase):
         cutoff, run the prune, and assert the chart-edit no longer
         appears in the activity stream."""
         # pylint: disable=import-outside-toplevel
-        from datetime import datetime, timedelta
+        from datetime import datetime, timedelta, timezone
 
         import sqlalchemy as sa
         from sqlalchemy_continuum import versioning_manager
@@ -562,7 +562,9 @@ class TestDashboardActivityView(SupersetTestCase):
             db.session.commit()
 
             # Backdate the new transactions to before the 30-day cutoff.
-            old_timestamp = datetime.utcnow() - timedelta(days=60)
+            old_timestamp = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(
+                days=60
+            )
             db.session.connection().execute(
                 sa.update(tx_table)
                 .where(tx_table.c.id > max_tx_before)
